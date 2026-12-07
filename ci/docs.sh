@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Copyright (c) 2024, NVIDIA CORPORATION. All rights reserved.
+# Copyright (c) 2024-2026, NVIDIA CORPORATION. All rights reserved.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -39,12 +39,12 @@ else
     # release copy
     api_dest=api/python
     # also copy site wide changes for release
-    cp -r ../site/* .
+    cp -R ../site/* .
 fi
 
 # in _site
 mkdir -p $api_dest
-cp -r ../build/html/* $api_dest/
+cp -R ../build/html/* $api_dest/
 
 git add --all
 dff=$(git diff --staged --stat)
